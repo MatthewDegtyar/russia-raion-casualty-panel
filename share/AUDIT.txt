@@ -1,0 +1,259 @@
+==============================================================================
+share/ bundle — pre-publication audit
+generated: 2026-05-18T06:51:09
+bundle:    /Users/matthewdegtyar/Desktop/projects/job_applier/isw_russia_memo/share
+==============================================================================
+
+SUMMARY
+  PASS: 73
+  WARN: 0
+  FAIL: 0
+
+Legend:
+  PASS — assertion held
+  WARN — soft deviation; worth knowing, not blocking
+  FAIL — hard violation; fix before publication
+
+
+──────────────────────────────────────────────────────────────────────────────
+FILES & STRUCTURE
+──────────────────────────────────────────────────────────────────────────────
+[PASS] STRUCT-01              All expected CSV files present
+            6 files found in share/
+[PASS] STRUCT-02              README.md present
+            10,589 chars; 207 lines
+[PASS] STRUCT-UTF8-russia_f   UTF-8 decodes cleanly: russia_federal_subjects_lookup.csv
+            5,983 bytes
+[PASS] STRUCT-UTF8-russia_r   UTF-8 decodes cleanly: russia_regional_casualties_may_2026.csv
+            17,270 bytes
+[PASS] STRUCT-UTF8-russia_r   UTF-8 decodes cleanly: russia_regional_enlistment_bonus_april_2026.csv
+            23,807 bytes
+[PASS] STRUCT-UTF8-russia_r   UTF-8 decodes cleanly: russia_regional_enlistment_bonus_timeseries_2024_2026.csv
+            9,986 bytes
+[PASS] STRUCT-UTF8-russia_m   UTF-8 decodes cleanly: russia_mediazona_settlements_geocoded.csv
+            4,620,071 bytes
+[PASS] STRUCT-UTF8-russia_m   UTF-8 decodes cleanly: russia_monotown_casualties.csv
+            22,471 bytes
+
+──────────────────────────────────────────────────────────────────────────────
+SCHEMA
+──────────────────────────────────────────────────────────────────────────────
+[PASS] SCHEMA-federal         Schema matches expected: russia_federal_subjects_lookup.csv
+            4 columns
+[PASS] SCHEMA-regional        Schema matches expected: russia_regional_casualties_may_2026.csv
+            8 columns
+[PASS] SCHEMA-regional        Schema matches expected: russia_regional_enlistment_bonus_april_2026.csv
+            12 columns
+[PASS] SCHEMA-regional        Schema matches expected: russia_regional_enlistment_bonus_timeseries_2024_2026.csv
+            6 columns
+[PASS] SCHEMA-mediazon        Schema matches expected: russia_mediazona_settlements_geocoded.csv
+            12 columns
+[PASS] SCHEMA-monotown        Schema matches expected: russia_monotown_casualties.csv
+            6 columns
+
+──────────────────────────────────────────────────────────────────────────────
+ROW COUNTS
+──────────────────────────────────────────────────────────────────────────────
+[PASS] COUNT-federal          Row count plausible: russia_federal_subjects_lookup.csv
+            83 rows (expected 83–83)
+[PASS] COUNT-regional         Row count plausible: russia_regional_casualties_may_2026.csv
+            83 rows (expected 83–83)
+[PASS] COUNT-regional         Row count plausible: russia_regional_enlistment_bonus_april_2026.csv
+            83 rows (expected 83–83)
+[PASS] COUNT-regional         Row count plausible: russia_regional_enlistment_bonus_timeseries_2024_2026.csv
+            39 rows (expected 30–200)
+[PASS] COUNT-mediazon         Row count plausible: russia_mediazona_settlements_geocoded.csv
+            26,637 rows (expected 20,000–35,000)
+[PASS] COUNT-monotown         Row count plausible: russia_monotown_casualties.csv
+            244 rows (expected 200–320)
+
+──────────────────────────────────────────────────────────────────────────────
+ISO 3166-2 CODES
+──────────────────────────────────────────────────────────────────────────────
+[PASS] ISO-01                 Lookup ISO codes match RU-XXX pattern
+            83 codes
+[PASS] ISO-02                 Lookup ISO codes are unique
+            83 unique
+[PASS] ISO-XREF-regional      ISO codes in russia_regional_casualties_may_2026.csv all appear in lookup
+            83 codes; subset of 83
+[PASS] ISO-XREF-regional      ISO codes in russia_regional_enlistment_bonus_april_2026.csv all appear in lookup
+            83 codes; subset of 83
+[PASS] ISO-XREF-regional      ISO codes in russia_regional_enlistment_bonus_timeseries_2024_2026.csv all appear in lookup
+            26 codes; subset of 83
+
+──────────────────────────────────────────────────────────────────────────────
+REFERENTIAL INTEGRITY
+──────────────────────────────────────────────────────────────────────────────
+[PASS] REF-EN-RU-regional     English↔Russian name pairs consistent in russia_regional_casualties_may_2026.csv
+            83 rows checked against lookup
+[PASS] REF-EN-RU-regional     English↔Russian name pairs consistent in russia_regional_enlistment_bonus_april_2026.csv
+            83 rows checked against lookup
+[PASS] REF-EN-RU-regional     English↔Russian name pairs consistent in russia_regional_enlistment_bonus_timeseries_2024_2026.csv
+            39 rows checked against lookup
+[PASS] REF-SETT-FS            Settlement federal_subject_ru values all appear in lookup
+            83 unique subjects across 26,637 rows
+[PASS] REF-MONO-FS            Monotown federal_subject_ru values all appear in lookup
+            58 unique subjects across 244 rows
+
+──────────────────────────────────────────────────────────────────────────────
+VALUE RANGES & DOMAINS
+──────────────────────────────────────────────────────────────────────────────
+[PASS] RANGE-CAS-01           casualties_total ≥ 0
+            min=120, median=1885, max=9345
+[PASS] RANGE-CAS-02           casualties_per_100k matches recomputed
+            max abs diff = 0.005
+[PASS] RANGE-CAS-03           population_2025 > 0
+            min=41,829, max=13,258,262
+[PASS] RANGE-BONUS-total_bo   total_bonus_rub ≥ 0
+            min=760,000, max=4,500,000
+[PASS] RANGE-BONUS-regional   regional_bonus_rub ≥ 0
+            min=300,000, max=4,100,000
+[PASS] RANGE-BONUS-federal_   federal_floor_rub ≥ 0
+            min=400,000, max=1,300,000
+[PASS] RANGE-BONUS-annual_m   annual_median_wage_rub ≥ 0
+            min=515,508, max=2,054,916
+[PASS] RANGE-BONUS-ID         total_bonus_rub = regional + federal_floor
+            holds exactly for all 83 rows
+[PASS] RANGE-BONUS-FLOOR      federal_floor_rub ≥ 400,000
+            min=400,000, max=1,300,000
+[PASS] RANGE-BONUS-WY         bonus_in_wage_years plausible (0.5–20)
+            min=0.55, max=5.04
+[PASS] RANGE-SETT-COORD       Coordinates within Russia's physical extent
+            all 20,632 geocoded points inside bounding box (including 12 trans-dateline Chukotka villages)
+[PASS] RANGE-SETT-CAS         Settlement casualties ≥ 0
+            min=1, max=3394, median=1
+[PASS] RANGE-SETT-OKTMO       OKTMO codes in 8-digit range (1M–100M)
+            19,839 OKTMO values present
+
+──────────────────────────────────────────────────────────────────────────────
+KEY UNIQUENESS
+──────────────────────────────────────────────────────────────────────────────
+[PASS] UNIQ-iso_31-federa     iso_3166_2 unique in russia_federal_subjects_lookup.csv
+            83 unique values
+[PASS] UNIQ-federa-federa     federal_subject unique in russia_federal_subjects_lookup.csv
+            83 unique values
+[PASS] UNIQ-federa-federa     federal_subject_ru unique in russia_federal_subjects_lookup.csv
+            83 unique values
+[PASS] UNIQ-iso_31-region     iso_3166_2 unique in russia_regional_casualties_may_2026.csv
+            83 unique values
+[PASS] UNIQ-federa-region     federal_subject unique in russia_regional_casualties_may_2026.csv
+            83 unique values
+[PASS] UNIQ-federa-region     federal_subject_ru unique in russia_regional_casualties_may_2026.csv
+            83 unique values
+[PASS] UNIQ-iso_31-region     iso_3166_2 unique in russia_regional_enlistment_bonus_april_2026.csv
+            83 unique values
+[PASS] UNIQ-federa-region     federal_subject unique in russia_regional_enlistment_bonus_april_2026.csv
+            83 unique values
+[PASS] UNIQ-federa-region     federal_subject_ru unique in russia_regional_enlistment_bonus_april_2026.csv
+            83 unique values
+[PASS] UNIQ-SETT              (federal_subject_ru, settlement_ru_raw) unique in settlements
+            26,637 rows, all distinct keys
+
+──────────────────────────────────────────────────────────────────────────────
+DATE FORMATS
+──────────────────────────────────────────────────────────────────────────────
+[PASS] DATE-region            as_of_date in russia_regional_casualties_may_2026.csv parses as ISO date
+            range 2026-05-15 → 2026-05-15
+[PASS] DATE-region            as_of_date in russia_regional_enlistment_bonus_april_2026.csv parses as ISO date
+            range 2026-04-23 → 2026-04-23
+[PASS] DATE-region            announcement_date in russia_regional_enlistment_bonus_timeseries_2024_2026.csv parses as ISO date
+            range 2024-07-23 → 2026-04-18
+
+──────────────────────────────────────────────────────────────────────────────
+SETTLEMENT-PANEL COVERAGE
+──────────────────────────────────────────────────────────────────────────────
+[PASS] COV-latitu             Coverage: geocoded lat/lon
+            20,632/26,637 rows (77.5%); 183,857/195,449 casualty volume (94.1%)
+[PASS] COV-raion_             Coverage: raion assigned
+            20,609/26,637 rows (77.4%); 178,189/195,449 casualty volume (91.2%)
+[PASS] COV-oktmo_             Coverage: 8-digit OKTMO assigned
+            19,839/26,637 rows (74.5%); 167,713/195,449 casualty volume (85.8%)
+[PASS] COV-popula             Coverage: GeoNames population available
+            20,632/26,637 rows (77.5%); 183,857/195,449 casualty volume (94.1%)
+[PASS] COV-MATCHTYPE          match_type distribution
+            exact_unique=17,205; no_match=6,005; exact_multi_2_picked_largest=2,428; exact_multi_3_picked_largest=507; exact_multi_4_picked_largest=181; exact_multi_5_picked_largest=103; exact_multi_6_picked_largest=61; exact_multi_7_picked_largest=46
+
+──────────────────────────────────────────────────────────────────────────────
+CROSS-TABLE CONSISTENCY
+──────────────────────────────────────────────────────────────────────────────
+[PASS] XTAB-CAS               Settlement-sum vs regional-total casualties consistent
+            median(settlement_sum / regional_total) = 0.929; top divergence: Кабардино-Балкарская Республика (472 vs 672, ratio=0.70)
+[PASS] XTAB-MONO              Monotown casualty counts match settlement-level data
+            244 matched rows; values identical
+
+──────────────────────────────────────────────────────────────────────────────
+USABILITY ("would users in this space want this?")
+──────────────────────────────────────────────────────────────────────────────
+[PASS] USE-XWALK              Crosswalk covers English / Russian / ISO / GADM join keys
+            downstream users can merge against any of these standards
+[PASS] USE-GEO                Settlement panel ready for spatial + admin joins
+            20,632 rows have lat/lon (GIS-ready); 19,839 rows have OKTMO (Rosstat-municipal-ready)
+[PASS] USE-BONUS-DERIV        Bonus panel pre-computes interpretation columns
+            users get wage-years, headroom, and share without recomputing
+[PASS] USE-TS                 Bonus time-series usable for change-point work
+            39 observations across 26 subjects, 634 days span
+
+──────────────────────────────────────────────────────────────────────────────
+PROVENANCE & DOCUMENTATION
+──────────────────────────────────────────────────────────────────────────────
+[PASS] PROV-regional          source column populated in russia_regional_casualties_may_2026.csv
+            1 distinct source strings
+[PASS] PROV-regional          source column populated in russia_regional_enlistment_bonus_april_2026.csv
+            1 distinct source strings
+[PASS] PROV-README            README documents every CSV in the bundle
+            all 6 files referenced
+
+──────────────────────────────────────────────────────────────────────────────
+DOMAIN SPOT-CHECKS
+──────────────────────────────────────────────────────────────────────────────
+[PASS] DOM-CAS-TOP            Top-per-capita-casualty regions match known pattern
+            top 5: ['Республика Тыва', 'Чукотский автономный округ', 'Республика Бурятия', 'Забайкальский край', 'Республика Алтай']
+[PASS] DOM-BONUS-BEL          Belgorod federal_floor_rub reflects border supplement
+            900,000 RUB (≥800k as expected)
+
+──────────────────────────────────────────────────────────────────────────────
+PII / OPSEC
+──────────────────────────────────────────────────────────────────────────────
+[PASS] OPSEC-01               No obvious PII / personal-identifying strings in object columns
+            scanned all string columns; no phones / emails / unit IDs found
+
+==============================================================================
+RECOMMENDATIONS FOR KAGGLE LISTING
+==============================================================================
+
+Title (suggested):
+  "Russia Regional Enlistment-Bonus & Casualty Panel (May 2026)"
+
+Subtitle:
+  Per-federal-subject one-time bonuses + Mediazona confirmed-death counts,
+  joined to ~26,600 settlements with lat/lon, raion, and Rosstat OKTMO.
+
+Suggested tags:
+  geospatial, economics, russia, public-policy, time-series, geojson,
+  panel-data, mediazona
+
+License:
+  Recommended: CC-BY 4.0 (allows commercial reuse with attribution).
+  Underlying sources (Mediazona, gogov.ru, Rosstat, GADM, GeoNames, OSM)
+  have permissive licenses; cite them, not this compilation, in publications.
+
+Upload checklist (apart from the CSVs and README.md):
+  - Include a small notebook (`example_join.ipynb`) showing how to:
+      1. Join the bonus and casualty panels on iso_3166_2
+      2. Plot per-subject points on a GADM ADM1 choropleth
+      3. Merge the geocoded settlements CSV against a Rosstat municipal
+         indicator on oktmo_8
+  - Include the figures from the memo (4 PNGs) as a separate dataset
+    or as supplementary files for visual context.
+  - Tick the "Add a license" box; do NOT leave it as "Unknown."
+  - In the "Provenance" section, link primary sources directly:
+      Mediazona dashboard, gogov.ru contract-payroll table, Rosstat OKTMO
+      classifier, GADM 4.1 Russia ADM1, GeoNames RU dump, OSM admin-6 polygons.
+
+Sanity caveats to surface in the listing description (in addition to README):
+  - "Mediazona deaths are a lower bound; the dataset under-captures rural
+     and non-Slavic-language obituaries."
+  - "OKTMO matches are name-joined within federal subject; the unmatched
+     ~14% of casualty volume is concentrated in Moscow / St. Petersburg
+     federal cities and in republic-level raion-rename gaps."
+  - "Bonus data is derived from Janis Kluge / SWP via gogov.ru. Cite Kluge."

@@ -1,0 +1,22 @@
+{
+  "title": "Russia Enlistment-Bonus + Casualty Panel (2026)",
+  "id": "matthewdegtyar/russia-enlistment-bonus-casualty-panel",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "keywords": [
+    "russia",
+    "ukraine",
+    "war",
+    "mediazona",
+    "rosstat",
+    "oktmo",
+    "force-generation",
+    "spatial",
+    "open-source-intelligence",
+    "demographics"
+  ],
+  "description": "Settlement-, raion-, and federal-subject-level panel for analyzing Russian recruitment and casualty patterns since February 2022. Joins Mediazona x BBC Russian Service confirmed-death data (27,075 settlement-region rows) to GeoNames coordinates, OpenStreetMap admin_level=6 raion polygons, and Rosstat OKTMO codes; pairs with gogov.ru/SWP enlistment-bonus levels and Rosstat regional median wages. See README.md for the full schema, AUDIT.txt for the 73-check pre-publication validation, and the companion memo (Inside the Federal Subject: Raion-Level Concentration of Confirmed Russian Military Deaths, May 2026)."
+}
